@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="PesoPulse favicon">
+  <title>PesoPulse</title>
+  <style>
+    .bg { fill: #121211; }
+    .rail { fill: #F6F3EC; }
+    .accent { fill: #C84B1A; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #F6F3EC; }
+      .rail { fill: #121211; }
+      .accent { fill: #D95420; }
+    }
+  </style>
+  <rect class="bg" x="4" y="4" width="56" height="56" rx="12" />
+  <path class="rail" d="M15 22h22l6 6H15v-6z" />
+  <path class="rail" d="M49 42H27l-6-6h28v6z" />
+  <rect class="accent" x="27" y="25" width="10" height="14" rx="2" />
+</svg>

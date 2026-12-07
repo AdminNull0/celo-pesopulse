@@ -1,0 +1,9 @@
+{
+  "network": "celo-mainnet",
+  "chainId": 42220,
+  "status": "awaiting_mainnet_funding",
+  "deployerAddress": "0x8EB881BD803c3A629b1835a348D1C8F3E8f1BA4F",
+  "erc8004AgentId": null,
+  "erc8004TxHash": null,
+  "proofs": []
+}
