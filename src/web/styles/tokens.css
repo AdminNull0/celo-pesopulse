@@ -327,6 +327,11 @@ table.ledger-table {
   vertical-align: middle;
 }
 
+.ledger-table td.mono,
+.ledger-table td .btn-sm {
+  white-space: nowrap;
+}
+
 .ledger-table tr.selected-row {
   background-color: var(--accent-primary-soft);
 }

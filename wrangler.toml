@@ -15,3 +15,7 @@ CELO_RPC_URL = "https://forno.celo.org"
 X402_FACILITATOR_URL = "https://api.x402.celo.org"
 ERC8021_BUILDER_CODE = "pesopulse,celo_aofb"
 PUBLIC_APP_URL = "https://pesopulse.admin-null0.workers.dev"
+
+[[services]]
+binding = "NULL_AI_GATEWAY"
+service = "null-ai-gateway"

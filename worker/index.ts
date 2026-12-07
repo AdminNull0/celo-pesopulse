@@ -34,6 +34,7 @@ import mainnetProofs from '../src/data/mainnet_proofs.json';
 
 export interface Env {
   ASSETS: Fetcher;
+  NULL_AI_GATEWAY?: Fetcher;
   GATEWAY_TOKEN?: string;
   PAYTO_ADDRESS?: string;
   CELO_RPC_URL?: string;
@@ -143,6 +144,7 @@ function jsonResponse(
 }
 
 async function generateNullAiCorridorBrief(
+  env: Env,
   gatewayToken: string,
   fromSymbol: SettlementSymbol,
   toSymbol: CorridorSymbol,
@@ -164,7 +166,7 @@ async function generateNullAiCorridorBrief(
     `Give a crisp 3-bullet institutional treasury execution note (settlement rail, slippage/gas note under CIP-64, and Self Agent ID tier benefit) in <= 65 words. Plain text only.`,
   ].join(' ');
 
-  const res = await fetch(NULL_AI_GATEWAY_URL, {
+  const gwRequest = new Request(NULL_AI_GATEWAY_URL, {
     method: 'POST',
     headers: {
       Authorization: `Bearer ${gatewayToken}`,
@@ -186,6 +188,8 @@ async function generateNullAiCorridorBrief(
       ],
     }),
   });
+
+  const res = env.NULL_AI_GATEWAY ? await env.NULL_AI_GATEWAY.fetch(gwRequest) : await fetch(gwRequest);
 
   if (!res.ok) {
     return { ok: false, status: res.status, reason: `Null AI Gateway returned HTTP ${res.status}` };
@@ -313,6 +317,7 @@ async function handleQuoteFlow(
   let aiAdvisory: { model: string; note: string } | null = null;
   if (env.GATEWAY_TOKEN?.trim()) {
     const ai = await generateNullAiCorridorBrief(
+      env,
       env.GATEWAY_TOKEN.trim(),
       fromAsset,
       toAsset,
@@ -490,6 +495,7 @@ export default {
             ? 22
             : 45;
       const ai = await generateNullAiCorridorBrief(
+        env,
         gatewayToken,
         parsed.data.fromAsset,
         parsed.data.toAsset,
