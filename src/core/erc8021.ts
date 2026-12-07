@@ -13,8 +13,8 @@ export interface DecodedErc8021 {
 const CODE_REGEX = /^[a-zA-Z0-9_-]{1,32}$/;
 
 /**
- * Encode an ERC-8021 Schema 0 calldata suffix:
- * [codesLength: 1 byte][utf8 comma-joined codes][schemaId: 0x00][ercMarker: 16 bytes]
+ * Encode a canonical ERC-8021 Schema 0 calldata suffix (matching ox/erc8021 Attribution.toDataSuffix):
+ * [utf8 comma-joined codes][codesLength: 1 byte][schemaId: 0x00][ercMarker: 16 bytes]
  */
 export function encodeErc8021Suffix(
   codes: readonly string[] = DEFAULT_BUILDER_CODES,
@@ -34,7 +34,7 @@ export function encodeErc8021Suffix(
   }
   const lenHex = bytes.length.toString(16).padStart(2, '0');
   const payloadHex = Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
-  return `0x${lenHex}${payloadHex}${ERC8021_SCHEMA_CANONICAL}${ERC8021_MARKER}`;
+  return `0x${payloadHex}${lenHex}${ERC8021_SCHEMA_CANONICAL}${ERC8021_MARKER}`;
 }
 
 /**
@@ -52,11 +52,12 @@ export function appendErc8021Suffix(
 }
 
 /**
- * Parse trailing ERC-8021 Schema 0 marker & attribution codes backwards from calldata.
+ * Parse trailing ERC-8021 Schema 0 marker & attribution codes backwards from calldata:
+ * backwards order = 16B marker <- 1B schemaId (0x00) <- 1B codesLength <- codesLength ASCII bytes.
  */
 export function decodeErc8021Suffix(calldata: string): DecodedErc8021 {
   const clean = calldata.startsWith('0x') ? calldata.slice(2).toLowerCase() : calldata.toLowerCase();
-  // Minimum Schema 0 size: 1B len + 1B code + 1B schema + 16B marker = 19 bytes = 38 hex chars
+  // Minimum Schema 0 size: 1B code + 1B len + 1B schema + 16B marker = 19 bytes = 38 hex chars
   if (clean.length < 38 || !clean.endsWith(ERC8021_MARKER)) {
     return { present: false, schemaId: null, codes: [], rawSuffix: null };
   }
@@ -72,30 +73,31 @@ export function decodeErc8021Suffix(calldata: string): DecodedErc8021 {
     };
   }
 
-  // Scan backwards for the 1-byte codesLength matching exact byte distance before schemaHex
-  for (let len = 1; len <= 255; len++) {
-    const payloadChars = len * 2;
-    const lenBytePos = markerStart - 2 - payloadChars - 2;
-    if (lenBytePos < 0) break;
-    const candidateLen = Number.parseInt(clean.slice(lenBytePos, lenBytePos + 2), 16);
-    if (candidateLen === len) {
-      const payloadHex = clean.slice(lenBytePos + 2, markerStart - 2);
-      const bytes = new Uint8Array(len);
-      for (let i = 0; i < len; i++) {
-        bytes[i] = Number.parseInt(payloadHex.slice(i * 2, i * 2 + 2), 16);
-      }
-      const decoded = new TextDecoder().decode(bytes);
-      const codes = decoded.split(',').filter(Boolean);
-      if (codes.length > 0 && codes.every((c) => CODE_REGEX.test(c))) {
-        return {
-          present: true,
-          schemaId: '00',
-          codes,
-          rawSuffix: `0x${clean.slice(lenBytePos)}`,
-        };
-      }
-    }
+  const lenStart = markerStart - 4;
+  if (lenStart < 0) {
+    return { present: true, schemaId: '00', codes: [], rawSuffix: `0x${clean.slice(markerStart - 2)}` };
+  }
+  const len = Number.parseInt(clean.slice(lenStart, markerStart - 2), 16);
+  const payloadStart = lenStart - len * 2;
+  if (len <= 0 || payloadStart < 0) {
+    return { present: true, schemaId: '00', codes: [], rawSuffix: `0x${clean.slice(lenStart)}` };
   }
 
-  return { present: true, schemaId: '00', codes: [], rawSuffix: `0x${clean.slice(markerStart - 2)}` };
+  const payloadHex = clean.slice(payloadStart, lenStart);
+  const bytes = new Uint8Array(len);
+  for (let i = 0; i < len; i++) {
+    bytes[i] = Number.parseInt(payloadHex.slice(i * 2, i * 2 + 2), 16);
+  }
+  const decoded = new TextDecoder().decode(bytes);
+  const codes = decoded.split(',').filter(Boolean);
+  if (codes.length > 0 && codes.every((c) => CODE_REGEX.test(c))) {
+    return {
+      present: true,
+      schemaId: '00',
+      codes,
+      rawSuffix: `0x${clean.slice(payloadStart)}`,
+    };
+  }
+
+  return { present: true, schemaId: '00', codes: [], rawSuffix: `0x${clean.slice(lenStart)}` };
 }

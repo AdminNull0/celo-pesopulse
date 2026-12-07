@@ -33,7 +33,7 @@ function encodeErc8021Suffix(codes = ['celo_f33982a77520']) {
   const bytes = new TextEncoder().encode(codes.join(','));
   const lenHex = bytes.length.toString(16).padStart(2, '0');
   const payloadHex = Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
-  return `${lenHex}${payloadHex}0080218021802180218021802180218021`;
+  return `${payloadHex}${lenHex}0080218021802180218021802180218021`;
 }
 
 function loadPrivateKey() {

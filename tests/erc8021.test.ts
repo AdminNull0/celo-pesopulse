@@ -7,10 +7,13 @@ import {
 } from '../src/core/erc8021';
 
 describe('ERC-8021 Schema 0 calldata attribution', () => {
-  it('encodes canonical Schema 0 suffix ending with 16-byte 8021 marker', () => {
-    const suffix = encodeErc8021Suffix(['celo_f33982a77520']);
-    expect(suffix.endsWith(ERC8021_MARKER)).toBe(true);
-    expect(suffix.includes('00' + ERC8021_MARKER)).toBe(true);
+  it('matches the canonical ox/erc8021 test vector and celo_f33982a77520 vector', () => {
+    expect(encodeErc8021Suffix(['baseapp'])).toBe(
+      '0x62617365617070070080218021802180218021802180218021',
+    );
+    expect(encodeErc8021Suffix(['celo_f33982a77520'])).toBe(
+      '0x63656c6f5f663333393832613737353230110080218021802180218021802180218021',
+    );
   });
 
   it('appends suffix onto calldata and decodes codes losslessly backwards', () => {
