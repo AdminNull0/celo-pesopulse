@@ -93,6 +93,8 @@ async function main() {
   });
   console.log(`Broadcasted x402 micro-payment tx: ${txHash}`);
   const receipt = await publicClient.waitForTransactionReceipt({ hash: txHash });
+  // Allow 2.5s for forno.celo.org load-balanced RPC nodes to sync receipt state before Worker verification
+  await new Promise((r) => setTimeout(r, 2500));
 
   // 4. Retry with real proof
   const settledRes = await fetch(`${BASE_URL}/api/corridors/quote`, {

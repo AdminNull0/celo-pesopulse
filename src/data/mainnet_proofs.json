@@ -1,9 +1,31 @@
 {
   "network": "celo-mainnet",
   "chainId": 42220,
-  "status": "awaiting_mainnet_funding",
+  "status": "mainnet_verified",
   "deployerAddress": "0x8EB881BD803c3A629b1835a348D1C8F3E8f1BA4F",
-  "erc8004AgentId": null,
-  "erc8004TxHash": null,
-  "proofs": []
+  "erc8004AgentId": "10312",
+  "erc8004TxHash": "0x043e46832de59fe1a8540df63c2f43be41511ef332a3d1a971dcdab8023bebab",
+  "proofs": [
+    {
+      "label": "ERC-8004 Agent Registration (agentId=10312)",
+      "txHash": "0x043e46832de59fe1a8540df63c2f43be41511ef332a3d1a971dcdab8023bebab",
+      "standard": "ERC-8004 + ERC-8021",
+      "blockNumber": 84714043,
+      "detail": "https://pesopulse.admin-null0.workers.dev/.well-known/agent-card.json"
+    },
+    {
+      "label": "Uniswap V3 Swap (20 CELO -> 0.9966 USD₮)",
+      "txHash": "0xb66f14e10387158e0ce9be872dc5cbd16247c958ddc0ad58798ed50df8fae34c",
+      "standard": "Uniswap V3 + ERC-8021",
+      "blockNumber": 84713987,
+      "detail": "Pool 0x6cde5f5a... (0.01% fee)"
+    },
+    {
+      "label": "x402 Corridor Payment Settlement (USDT -> wMXN quote)",
+      "txHash": "0xa553c7740c065e00a87b722fafb410cd7c4c9410ec77c9eef11d6ccf5029617f",
+      "standard": "x402 + ERC-20 + ERC-8021",
+      "blockNumber": 84714070,
+      "detail": "Agent2 blocked (403); Agent1 settled (200)"
+    }
+  ]
 }
