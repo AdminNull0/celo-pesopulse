@@ -1,14 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="PesoPulse emblem">
   <title>PesoPulse</title>
-  <rect x="4" y="4" width="56" height="56" rx="10" fill="#121211" />
-  <rect x="4" y="4" width="56" height="56" rx="10" fill="none" stroke="#2D2C29" stroke-width="1.5" />
-  <!-- Upper corridor rail -->
-  <path d="M15 22h22l6 6H15v-6z" fill="#F6F3EC" />
-  <!-- Lower corridor rail -->
-  <path d="M49 42H27l-6-6h28v6z" fill="#F6F3EC" />
-  <!-- Settlement pulse nexus -->
-  <rect x="27" y="25" width="10" height="14" rx="2" fill="#C84B1A" />
-  <!-- Live corridor anchor ticks -->
-  <circle cx="18" cy="40" r="2.5" fill="#1E6B4B" />
-  <circle cx="46" cy="24" r="2.5" fill="#C84B1A" />
+  <rect x="3" y="3" width="58" height="58" rx="12" fill="#111613" />
+  <rect x="3" y="3" width="58" height="58" rx="12" fill="none" stroke="#2D3B33" stroke-width="1.75" />
+  <path d="M15 22h22l6 6H15v-6z" fill="#EEF3EF" />
+  <path d="M49 42H27l-6-6h28v6z" fill="#EEF3EF" />
+  <rect x="27" y="25" width="10" height="14" rx="2" fill="#EB6434" />
+  <circle cx="18" cy="40" r="2.75" fill="#2BD67B" />
+  <circle cx="46" cy="24" r="2.75" fill="#EB6434" />
 </svg>
