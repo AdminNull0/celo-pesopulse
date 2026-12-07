@@ -151,7 +151,7 @@ export function X402GateInspector({
         functionName: 'transfer',
         args: [accept.payTo, BigInt(accept.amount)],
       });
-      const taggedData = appendErc8021Suffix(calldata, ['pesopulse', 'celo_aofb']);
+      const taggedData = appendErc8021Suffix(calldata, ['celo_f33982a77520']);
       const txHash = (await eth.request({
         method: 'eth_sendTransaction',
         params: [
@@ -403,7 +403,7 @@ export function X402GateInspector({
             </button>
 
             <div className="panel-sub mono">
-              Tags appended: pesopulse,celo_aofb (Schema 0)
+              Tags appended: celo_f33982a77520 (Schema 0)
             </div>
           </div>
         </section>

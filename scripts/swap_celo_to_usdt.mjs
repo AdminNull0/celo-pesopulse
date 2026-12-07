@@ -29,7 +29,7 @@ const SWAP_ROUTER_02_ABI = parseAbi([
   'function exactInputSingle((address tokenIn, address tokenOut, uint24 fee, address recipient, uint256 amountIn, uint256 amountOutMinimum, uint160 sqrtPriceLimitX96) params) payable returns (uint256 amountOut)',
 ]);
 
-function encodeErc8021Suffix(codes = ['pesopulse', 'celo_aofb']) {
+function encodeErc8021Suffix(codes = ['celo_f33982a77520']) {
   const bytes = new TextEncoder().encode(codes.join(','));
   const lenHex = bytes.length.toString(16).padStart(2, '0');
   const payloadHex = Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');

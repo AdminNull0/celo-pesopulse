@@ -38,7 +38,7 @@ const STEPS = [
     id: 'step4',
     title: 'Step #4 · ERC-8021 Schema 0 Mainnet Settlement Proof',
     summary:
-      'Mainnet ERC-8004 registration and live two-agent USD₮ transfers append 0x80218021… attribution suffix with builder code pesopulse,celo_aofb.',
+      'Mainnet ERC-8004 registration and live two-agent USD₮ transfers append 0x80218021… attribution suffix with contributor tag celo_f33982a77520.',
     badge: 'Mainnet Attribution',
     targetView: 'registry' as WorkspaceView,
     cta: 'View Proofs & Agent Card',

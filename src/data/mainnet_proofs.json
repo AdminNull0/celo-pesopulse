@@ -26,6 +26,13 @@
       "standard": "x402 + ERC-20 + ERC-8021",
       "blockNumber": 84714070,
       "detail": "Agent2 blocked (403); Agent1 settled (200)"
+    },
+    {
+      "label": "x402 Corridor Payment Settlement (USDT -> wMXN quote)",
+      "txHash": "0xfcfcbff06c418d4c35d784c6493ade1adb46fa508288aeea8c0a669cf6871b15",
+      "standard": "x402 + ERC-20 + ERC-8021",
+      "blockNumber": 84717371,
+      "detail": "Agent2 blocked (403); Agent1 settled (200)"
     }
   ]
 }

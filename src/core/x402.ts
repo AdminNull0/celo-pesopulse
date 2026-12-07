@@ -77,7 +77,7 @@ export function buildX402Requirements(
           assetTransferMethod: 'eip3009',
           agentTier: trustProfile.tier,
           spreadBps: trustProfile.spreadBps,
-          erc8021Codes: ['pesopulse', 'celo_aofb'],
+          erc8021Codes: ['celo_f33982a77520'],
         },
       },
     ],

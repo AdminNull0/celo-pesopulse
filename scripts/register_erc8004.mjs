@@ -25,7 +25,7 @@ const ERC8004_ABI = parseAbi([
   'event Registered(uint256 indexed agentId, string agentURI, address indexed owner)',
 ]);
 
-function encodeErc8021Suffix(codes = ['pesopulse', 'celo_aofb']) {
+function encodeErc8021Suffix(codes = ['celo_f33982a77520']) {
   const bytes = new TextEncoder().encode(codes.join(','));
   const lenHex = bytes.length.toString(16).padStart(2, '0');
   const payloadHex = Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');

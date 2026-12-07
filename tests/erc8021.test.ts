@@ -8,20 +8,20 @@ import {
 
 describe('ERC-8021 Schema 0 calldata attribution', () => {
   it('encodes canonical Schema 0 suffix ending with 16-byte 8021 marker', () => {
-    const suffix = encodeErc8021Suffix(['pesopulse', 'celo_aofb']);
+    const suffix = encodeErc8021Suffix(['celo_f33982a77520']);
     expect(suffix.endsWith(ERC8021_MARKER)).toBe(true);
     expect(suffix.includes('00' + ERC8021_MARKER)).toBe(true);
   });
 
   it('appends suffix onto calldata and decodes codes losslessly backwards', () => {
     const baseCalldata = '0x3660785a000000000000000000000000337e7456b420bd3481e7fa61fa9850343d610d34' as const;
-    const tagged = appendErc8021Suffix(baseCalldata, ['pesopulse', 'celo_aofb']);
+    const tagged = appendErc8021Suffix(baseCalldata, ['celo_f33982a77520']);
     expect(tagged.startsWith(baseCalldata)).toBe(true);
 
     const decoded = decodeErc8021Suffix(tagged);
     expect(decoded.present).toBe(true);
     expect(decoded.schemaId).toBe('00');
-    expect(decoded.codes).toEqual(['pesopulse', 'celo_aofb']);
+    expect(decoded.codes).toEqual(['celo_f33982a77520']);
   });
 
   it('returns present=false when marker is missing', () => {

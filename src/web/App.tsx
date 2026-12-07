@@ -239,7 +239,7 @@ export function App() {
                   <div className="kpi-val mono num">
                     {health ? `#${health.blockNumber.toLocaleString()}` : '—'}
                   </div>
-                  <div className="kpi-sub">ERC-8021 tag: pesopulse,celo_aofb</div>
+                  <div className="kpi-sub">ERC-8021 tag: celo_f33982a77520</div>
                 </div>
               </section>
 

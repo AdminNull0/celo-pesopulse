@@ -13,7 +13,7 @@ run_worker_first = true
 CELO_CHAIN_ID = "42220"
 CELO_RPC_URL = "https://forno.celo.org"
 X402_FACILITATOR_URL = "https://api.x402.celo.org"
-ERC8021_BUILDER_CODE = "pesopulse,celo_aofb"
+ERC8021_BUILDER_CODE = "celo_f33982a77520"
 PUBLIC_APP_URL = "https://pesopulse.admin-null0.workers.dev"
 
 [[services]]

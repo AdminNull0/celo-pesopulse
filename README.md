@@ -8,7 +8,7 @@ PesoPulse targets two tracks in **Celo — Agents Open for Business**:
 1. **Stablecoin Corridors (Textile FX):** Real-time USD stablecoin (`USD₮` / `USDC`) to regional stablecoins (`wMXN`, `wBRL`, `wCOP`, `wARS`, `COPm`, `cNGN`, `IDRX`) backed by Textile FX `LimitOrderReactor` (`0xa9AA0a64769cBed4d3B1Ceb4Df01CdE915C235b3`) and `Permit2`.
 2. **Self Agent ID Verified Payments (`x402`):** Enforces Celo Mainnet on-chain proof-of-human (`SelfAgentRegistry` `0xaC3DF9ABf80d0F5c020C06B04Cced27763355944`) + ERC-8004 identity (`0x8004A169FB4a3325136EB29fA0ceB6D2e539a432`) to tier `HTTP 402` quote fees (`$0.01` vs `$0.02` vs `$0.05 USD₮`), FX spread (`8 bps` vs `22 bps` vs `45 bps`), rate limits, and institutional route access (`HTTP 403` when unverified).
 
-Every AI execution advisory routes strictly through the **Null AI Gateway**, and every mainnet transaction appends canonical **ERC-8021 Schema 0** attribution bytes (`pesopulse,celo_aofb`).
+Every AI execution advisory routes strictly through the **Null AI Gateway**, and every mainnet transaction appends canonical **ERC-8021 Schema 0** attribution bytes (`celo_f33982a77520`).
 
 ## Local Setup & Tests
 

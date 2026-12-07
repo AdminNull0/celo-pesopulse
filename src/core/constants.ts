@@ -5,7 +5,7 @@ export const X402_FACILITATOR_URL = 'https://api.x402.celo.org' as const;
 export const FX_FEED_URL = 'https://open.er-api.com/v6/latest/USD' as const;
 export const NULL_AI_GATEWAY_URL = 'https://null-ai-gateway.admin-null0.workers.dev/v1/chat/completions' as const;
 export const DEFAULT_PAYTO_ADDRESS = '0x8EB881BD803c3A629b1835a348D1C8F3E8f1BA4F' as const;
-export const DEFAULT_BUILDER_CODES = ['pesopulse', 'celo_aofb'] as const;
+export const DEFAULT_BUILDER_CODES = ['celo_f33982a77520'] as const;
 
 export const CONTRACTS = {
   erc8004Identity: '0x8004A169FB4a3325136EB29fA0ceB6D2e539a432',

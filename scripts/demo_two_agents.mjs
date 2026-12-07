@@ -21,7 +21,7 @@ const ERC20_ABI = parseAbi(['function transfer(address to, uint256 value) return
 const PROOFS_PATH = path.resolve(import.meta.dirname, '..', 'src', 'data', 'mainnet_proofs.json');
 const BASE_URL = process.env.PESOPULSE_URL || 'https://pesopulse.admin-null0.workers.dev';
 
-function encodeErc8021Suffix(codes = ['pesopulse', 'celo_aofb']) {
+function encodeErc8021Suffix(codes = ['celo_f33982a77520']) {
   const bytes = new TextEncoder().encode(codes.join(','));
   const lenHex = bytes.length.toString(16).padStart(2, '0');
   const payloadHex = Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
