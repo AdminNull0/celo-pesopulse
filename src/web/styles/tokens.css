@@ -544,9 +544,10 @@ body {
 
 .kv-row {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 6px 12px;
   padding-block: 6px;
   border-block-end: 1px solid oklch(0.275 0.013 155 / 0.55);
   font-size: 0.8rem;
@@ -563,6 +564,8 @@ body {
 .kv-val {
   color: var(--text-primary);
   font-weight: 500;
+  overflow-wrap: anywhere;
+  min-inline-size: 0;
 }
 
 /* 3-Node Architecture Pipeline */
